@@ -1,18 +1,75 @@
-# Build and Release Folders
-bin-debug/
-bin-release/
-[Oo]bj/
-[Bb]in/
+# 本地环境、编辑器与系统文件
+.env
+.env.*
+!.env.example
+.envrc
+*.local
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
 
-# Other files and folders
-.settings/
+# 密钥、令牌与证书（不要提交任何个人凭据）
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.secret
+*.token
+.netrc
+secrets/
+credentials/
 
-# Executables
-*.swf
-*.air
-*.ipa
-*.apk
+# Python 缓存、虚拟环境与日志
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+logs/
 
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.
+# ComfyUI 运行目录；如果放在仓库旁，不要把输入、输出和模型一起提交
+/ComfyUI/
+/models/
+/input/
+/output/
+/temp/
+/user/
+*.part
+*.safetensors
+*.ckpt
+*.gguf
+
+# 私人素材、测试视频和音频，避免误传原片
+/private/
+/private_media/
+/local/
+/test-media/
+/test-videos/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.flv
+*.wmv
+*.webm
+*.m4v
+*.wav
+*.mp3
+
+# 本地临时文件和构建产物
+# 发布用的 ZIP 由 GitHub Actions 重建，本地打包结果不入库；assets 截图不受影响。
+/release/
+/dist/
+/build/
+/*.zip
+*.tmp
+*.bak
+*.orig

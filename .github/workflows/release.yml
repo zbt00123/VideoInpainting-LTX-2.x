@@ -1,0 +1,95 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "视频局部重绘/**"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-ltx-2-3
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: v1.0.0
+  ASSET_NAME: VideoInpainting-LTX-2.3.zip
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build UTF-8 release archive
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZIP_DEFLATED, ZipFile
+
+          source = Path("视频局部重绘")
+          output = Path("release") / "VideoInpainting-LTX-2.3.zip"
+          output.parent.mkdir(parents=True, exist_ok=True)
+          files = sorted(
+              path for path in source.rglob("*")
+              if path.is_file()
+              and "__pycache__" not in path.parts
+              and path.name not in {".DS_Store", "Thumbs.db"}
+          )
+          with ZipFile(output, "w", ZIP_DEFLATED, compresslevel=9) as archive:
+              for path in files:
+                  archive.write(
+                      path,
+                      Path("VideoInpainting-LTX-2.3") / path.relative_to(source),
+                  )
+          print(f"Built {output} ({output.stat().st_size} bytes)")
+          PY
+
+      - name: Verify archive contents and UTF-8 flags
+        run: |
+          python3 - <<'PY'
+          from zipfile import ZipFile
+
+          archive_path = "release/VideoInpainting-LTX-2.3.zip"
+          with ZipFile(archive_path) as archive:
+              assert archive.testzip() is None
+              infos = archive.infolist()
+              names = archive.namelist()
+              for info in infos:
+                  if not info.filename.isascii():
+                      assert info.flag_bits & 0x800, f"Missing UTF-8 flag: {info.filename}"
+              required = [
+                  "VideoInpainting-LTX-2.3/首次运行.cmd",
+                  "VideoInpainting-LTX-2.3/视频局部重绘_LTX-2.3.json",
+                  "VideoInpainting-LTX-2.3/ComfyUI-LTXVideo.zip",
+                  "VideoInpainting-LTX-2.3/ComfyUI-VideoRemoval.zip",
+                  "VideoInpainting-LTX-2.3/ModelDownloader.py",
+                  "VideoInpainting-LTX-2.3/VideoRemoval_Installer.ps1",
+                  "VideoInpainting-LTX-2.3/使用说明.md",
+                  "VideoInpainting-LTX-2.3/使用说明.pdf",
+              ]
+              for name in required:
+                  assert name in names, f"Missing from archive: {name}"
+              print(f"Verified {len(infos)} files; all non-ASCII names are UTF-8")
+          PY
+
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          asset="release/${ASSET_NAME}"
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$asset" --clobber
+          else
+            gh release create "$RELEASE_TAG" "$asset" \
+              --target "$GITHUB_SHA" \
+              --title "视频局部重绘 LTX-2.3 · v1.0.0" \
+              --generate-notes
+          fi

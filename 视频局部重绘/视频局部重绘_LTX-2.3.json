@@ -1,0 +1,661 @@
+{
+  "id": "894810db-25c1-44a7-bd33-98fe9284702f",
+  "revision": 0,
+  "last_node_id": 17,
+  "last_link_id": 9,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "VRLoadVideo",
+      "pos": [
+        280.00000000000006,
+        60
+      ],
+      "size": [
+        650,
+        439.99995744724896
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VRLoadVideo"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            1,
+            2,
+            3,
+            9
+          ]
+        }
+      ],
+      "widgets_values": [
+        "Test.mp4",
+        "image"
+      ],
+      "widgets_values_named": {
+        "file": "Test.mp4",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 2,
+      "type": "VRMaskPainter",
+      "pos": [
+        1404,
+        60
+      ],
+      "size": [
+        616,
+        640
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VRMaskPainter"
+      },
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "widgets_values": [
+        "[]",
+        "区域重绘（水印/Logo）",
+        6,
+        4,
+        0.06,
+        12,
+        ""
+      ],
+      "widgets_values_named": {
+        "rects": "[]",
+        "mode": "区域重绘（水印/Logo）",
+        "expand": 6,
+        "feather": 4,
+        "text_threshold": 0.06,
+        "text_min_area": 12,
+        "mask_editor": ""
+      }
+    },
+    {
+      "id": 3,
+      "type": "VRScale",
+      "pos": [
+        2120,
+        60
+      ],
+      "size": [
+        320,
+        140
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VRScale"
+      },
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "widgets_values": [
+        1
+      ],
+      "widgets_values_named": {
+        "scale": 1
+      }
+    },
+    {
+      "id": 4,
+      "type": "VRPrompt",
+      "pos": [
+        2464,
+        60
+      ],
+      "size": [
+        516,
+        150
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VRPrompt"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "widgets_values": [
+        "clean background, natural texture, consistent lighting and motion, film grain"
+      ],
+      "widgets_values_named": {
+        "prompt": "clean background, natural texture, consistent lighting and motion, film grain"
+      }
+    },
+    {
+      "id": 5,
+      "type": "VRRender",
+      "pos": [
+        2474,
+        511
+      ],
+      "size": [
+        506,
+        560
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VRRender"
+      },
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 3
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 4
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 5
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 6
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result_path",
+          "type": "STRING",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "widgets_values": [
+        960,
+        544,
+        "clean background, natural texture, consistent lighting and motion, film grain",
+        "ltx-2.3-22b-dev.safetensors",
+        "ltx-2.3-22b-distilled-lora-384-1.1.safetensors",
+        "ltx-2.3-22b-ic-lora-in-outpainting-0.9.safetensors",
+        "gemma_3_12B_it.safetensors",
+        "pc game, console game, video game, cartoon, childish, ugly",
+        0,
+        17,
+        42,
+        8
+      ],
+      "widgets_values_named": {
+        "width": 960,
+        "height": 544,
+        "prompt": "clean background, natural texture, consistent lighting and motion, film grain",
+        "ckpt_name": "ltx-2.3-22b-dev.safetensors",
+        "lora_distilled": "ltx-2.3-22b-distilled-lora-384-1.1.safetensors",
+        "lora_iclora": "ltx-2.3-22b-ic-lora-in-outpainting-0.9.safetensors",
+        "text_encoder": "gemma_3_12B_it.safetensors",
+        "negative": "pc game, console game, video game, cartoon, childish, ugly",
+        "chunk_frames": 0,
+        "overlap": 17,
+        "rng_seed": 42,
+        "mask_expand": 8
+      }
+    },
+    {
+      "id": 6,
+      "type": "VRCompare",
+      "pos": [
+        1494,
+        830
+      ],
+      "size": [
+        526,
+        446
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VRCompare"
+      },
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 9
+        },
+        {
+          "name": "result_path",
+          "type": "STRING",
+          "widget": {
+            "name": "result_path"
+          },
+          "link": 8
+        }
+      ],
+      "outputs": [],
+      "widgets_values": [
+        "",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "result_path": "",
+        "output_dir": "",
+        "compare_view": ""
+      }
+    },
+    {
+      "id": 11,
+      "type": "MarkdownNote",
+      "pos": [
+        30,
+        630
+      ],
+      "size": [
+        900,
+        250
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "## 使用步骤\n1. **导入**：在 ① 上传或选择视频。MOV 会自动转为 MP4，完成后 ② 自动刷新。\n2. **框选**：在 ② 拖框新建 Mask；单击选中后可拖动内部移动，拖动边框或角缩放。\n3. **关键帧**：定位播放条后点「加关键帧」；已有多个关键帧时，在非关键帧处调整会自动记录关键帧。单击菱形选中，按 Delete 或点「删关键帧」删除。焦点在蒙版区时按 Ctrl+Z（macOS 为 Command+Z）可撤销调整。\n4. **运行**：查看 ⑥ 对比输出，成片保存在 `ComfyUI\\output\\video`。"
+      ],
+      "widgets_values_named": {
+        "text": "## 使用步骤\n1. **导入**：在 ① 上传或选择视频。MOV 会自动转为 MP4，完成后 ② 自动刷新。\n2. **框选**：在 ② 拖框新建 Mask；单击选中后可拖动内部移动，拖动边框或角缩放。\n3. **关键帧**：定位播放条后点「加关键帧」；已有多个关键帧时，在非关键帧处调整会自动记录关键帧。单击菱形选中，按 Delete 或点「删关键帧」删除。焦点在蒙版区时按 Ctrl+Z（macOS 为 Command+Z）可撤销调整。\n4. **运行**：查看 ⑥ 对比输出，成片保存在 `ComfyUI\\output\\video`。"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 12,
+      "type": "MarkdownNote",
+      "pos": [
+        30,
+        60
+      ],
+      "size": [
+        225.5466945471284,
+        250
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "## ① 导入视频\n- 上传或选择视频；支持 MP4、MOV 等格式。\n- MOV 首次会自动转为 MP4，完成后再刷新 ② 画布；之后使用缓存。\n- 替换同名视频文件也会自动刷新。"
+      ],
+      "widgets_values_named": {
+        "text": "## ① 导入视频\n- 上传或选择视频；支持 MP4、MOV 等格式。\n- MOV 首次会自动转为 MP4，完成后再刷新 ② 画布；之后使用缓存。\n- 替换同名视频文件也会自动刷新。"
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 13,
+      "type": "MarkdownNote",
+      "pos": [
+        1030,
+        60
+      ],
+      "size": [
+        350,
+        490
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "## ② 蒙版绘制\n- **画布**：拖框新建；单击选中；拖动内部移动，拖动边框或角缩放。\n- **mode**：固定水印选“区域重绘（水印/Logo）”；字幕选“仅擦除字幕文字”。\n- **expand**：边缘残影时调大；**feather** 一般保持 4。\n- **关键帧**：定位播放条后点“加关键帧”；已有多个关键帧时，在非关键帧处调整会自动新增。菱形可拖动吸附到帧；选中 Mask 时按 Delete/Backspace 删除整个 Mask，单击菱形后按 Delete/Backspace 删除该关键帧（至少保留 1 个）；“删除全部关键帧”会保留当前形状并还原为静态 Mask。焦点在蒙版区时按 Ctrl+Z（macOS 为 Command+Z）可撤销调整。\n- 仅字幕模式使用的 `text_threshold`、`text_min_area` 一般不用改。"
+      ],
+      "widgets_values_named": {
+        "text": "## ② 蒙版绘制\n- **画布**：拖框新建；单击选中；拖动内部移动，拖动边框或角缩放。\n- **mode**：固定水印选“区域重绘（水印/Logo）”；字幕选“仅擦除字幕文字”。\n- **expand**：边缘残影时调大；**feather** 一般保持 4。\n- **关键帧**：定位播放条后点“加关键帧”；已有多个关键帧时，在非关键帧处调整会自动新增。菱形可拖动吸附到帧；选中 Mask 时按 Delete/Backspace 删除整个 Mask，单击菱形后按 Delete/Backspace 删除该关键帧（至少保留 1 个）；“删除全部关键帧”会保留当前形状并还原为静态 Mask。焦点在蒙版区时按 Ctrl+Z（macOS 为 Command+Z）可撤销调整。\n- 仅字幕模式使用的 `text_threshold`、`text_min_area` 一般不用改。"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 14,
+      "type": "MarkdownNote",
+      "pos": [
+        2120,
+        256
+      ],
+      "size": [
+        320,
+        110
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "## ③ 输出倍率\n- `scale`：默认 1.0；显存不足时改为 0.8 / 0.6。"
+      ],
+      "widgets_values_named": {
+        "text": "## ③ 输出倍率\n- `scale`：默认 1.0；显存不足时改为 0.8 / 0.6。"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 15,
+      "type": "MarkdownNote",
+      "pos": [
+        2464,
+        256
+      ],
+      "size": [
+        516,
+        125
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "## ④ 提示词\n- 描述该区域“本来应该是什么”；默认正向描述可直接使用。\n- 不要写 `no watermark / no logo / no subtitles`。"
+      ],
+      "widgets_values_named": {
+        "text": "## ④ 提示词\n- 描述该区域“本来应该是什么”；默认正向描述可直接使用。\n- 不要写 `no watermark / no logo / no subtitles`。"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 16,
+      "type": "MarkdownNote",
+      "pos": [
+        2120,
+        511
+      ],
+      "size": [
+        330,
+        420
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "## ⑤ 分段渲染\n- 模型下拉框保持默认（BF16 主模型 + BF16 Gemma + BF16 LoRA）；换电脑后若为空，检查模型路径并重启。\n- `chunk_frames`：0 = 自动（1080p/720p 为 97 帧，480p 为 121 帧）；实测每段 49 帧会明显变慢，不建议手动降低。\n- `overlap`：相邻两段重叠的帧数，默认 17（按 8 的倍数向下取整，实际 16 帧；上限为段长的一半）。调大可减轻接缝处的跳变或闪烁，但段数更多、耗时更长；一般保持默认。\n- `rng_seed（随机种子）`：想更换补全结果时修改。\n- `mask_expand`：渲染时把蒙版向四周外扩的像素数，默认 8（0 = 不额外外扩）。边缘残影时调大；过大会重绘到不需要改动的区域；一般保持默认。\n- 节点下方不显示额外预览；成片保存在 `ComfyUI\\output\\video`，文件名带原视频名和时间码。"
+      ],
+      "widgets_values_named": {
+        "text": "## ⑤ 分段渲染\n- 模型下拉框保持默认（BF16 主模型 + BF16 Gemma + BF16 LoRA）；换电脑后若为空，检查模型路径并重启。\n- `chunk_frames`：0 = 自动（1080p/720p 为 97 帧，480p 为 121 帧）；实测每段 49 帧会明显变慢，不建议手动降低。\n- `overlap`：相邻两段重叠的帧数，默认 17（按 8 的倍数向下取整，实际 16 帧；上限为段长的一半）。调大可减轻接缝处的跳变或闪烁，但段数更多、耗时更长；一般保持默认。\n- `rng_seed（随机种子）`：想更换补全结果时修改。\n- `mask_expand`：渲染时把蒙版向四周外扩的像素数，默认 8（0 = 不额外外扩）。边缘残影时调大；过大会重绘到不需要改动的区域；一般保持默认。\n- 节点下方不显示额外预览；成片保存在 `ComfyUI\\output\\video`，文件名带原视频名和时间码。"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 17,
+      "type": "MarkdownNote",
+      "pos": [
+        1030,
+        830
+      ],
+      "size": [
+        440,
+        150
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "## ⑥ 对比输出\n- 左原片、右结果，拖动中间白线对比；点击播放会同步播放原视频声音。"
+      ],
+      "widgets_values_named": {
+        "text": "## ⑥ 对比输出\n- 左原片、右结果，拖动中间白线对比；点击播放会同步播放原视频声音。"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "VIDEO"
+    ],
+    [
+      3,
+      1,
+      0,
+      5,
+      0,
+      "VIDEO"
+    ],
+    [
+      4,
+      2,
+      0,
+      5,
+      1,
+      "MASK"
+    ],
+    [
+      5,
+      3,
+      0,
+      5,
+      2,
+      "INT"
+    ],
+    [
+      6,
+      3,
+      1,
+      5,
+      3,
+      "INT"
+    ],
+    [
+      7,
+      4,
+      0,
+      5,
+      4,
+      "STRING"
+    ],
+    [
+      8,
+      5,
+      0,
+      6,
+      1,
+      "STRING"
+    ],
+    [
+      9,
+      1,
+      0,
+      6,
+      0,
+      "VIDEO"
+    ],
+    [
+      2,
+      1,
+      0,
+      3,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "1. 导入视频",
+      "bounding": [
+        0,
+        0,
+        960,
+        530
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "2. 绘制蒙版",
+      "bounding": [
+        1000,
+        0,
+        1050,
+        730
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "3. 输出倍率与提示词",
+      "bounding": [
+        2090,
+        0,
+        920,
+        411
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "4. 分段渲染",
+      "bounding": [
+        2090,
+        451,
+        920,
+        650
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "5. 对比输出",
+      "bounding": [
+        1000,
+        770,
+        1050,
+        549.3594114278908
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "使用步骤",
+      "bounding": [
+        0,
+        570,
+        960,
+        340
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "frontendVersion": "1.62.3",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true,
+    "ds": {
+      "scale": 0.5240021658415842,
+      "offset": [
+        516.2721817198823,
+        553.4196447263214
+      ]
+    }
+  },
+  "version": 0.4
+}
