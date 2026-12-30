@@ -1,6 +1,6 @@
 # 视频局部重绘 · LTX-2.3
 
-基于 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 与 LTX-2.3 的本地视频局部重绘工作流：上传一段视频，框选水印、Logo、字幕或不需要的物体，由模型分段重绘并补全背景，最后通过原片/结果分屏对比检查效果。
+基于 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 与 [LTX-2.3](https://github.com/Lightricks/LTX-2) 的本地视频局部重绘工作流：上传一段视频，框选水印、Logo、字幕或不需要的物体，由模型分段重绘并补全背景，最后通过原片/结果分屏对比检查效果。
 
 **下载：** 前往 [Releases](https://github.com/zbt00123/VideoInpainting-LTX-2.3/releases/latest) 下载 `VideoInpainting-LTX-2.3.zip`。压缩包包含一键安装脚本、工作流、两个自定义节点包和离线使用说明。
 
