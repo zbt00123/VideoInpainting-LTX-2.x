@@ -25,7 +25,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        # v6.0.3+ fixes checkout for repositories using the SHA-256 object format.
+        uses: actions/checkout@v6.0.3
 
       - name: Build UTF-8 release archive
         run: |
