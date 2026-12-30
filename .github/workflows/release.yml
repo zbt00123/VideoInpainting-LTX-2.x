@@ -6,6 +6,7 @@ on:
     paths:
       - "视频局部重绘/**"
       - ".github/workflows/release.yml"
+      - ".gitattributes"
   workflow_dispatch:
 
 permissions:
@@ -43,12 +44,17 @@ jobs:
               and "__pycache__" not in path.parts
               and path.name not in {".DS_Store", "Thumbs.db"}
           )
+
+          def windows_line_endings(data):
+              return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n").replace(b"\n", b"\r\n")
+
           with ZipFile(output, "w", ZIP_DEFLATED, compresslevel=9) as archive:
               for path in files:
-                  archive.write(
-                      path,
-                      Path("VideoInpainting-LTX-2.3") / path.relative_to(source),
-                  )
+                  target = str(Path("VideoInpainting-LTX-2.3") / path.relative_to(source))
+                  if path.suffix.lower() in {".cmd", ".bat", ".ps1"}:
+                      archive.writestr(target, windows_line_endings(path.read_bytes()))
+                  else:
+                      archive.write(path, target)
           print(f"Built {output} ({output.stat().st_size} bytes)")
           PY
 
@@ -77,6 +83,13 @@ jobs:
               ]
               for name in required:
                   assert name in names, f"Missing from archive: {name}"
+              for name in (
+                  "VideoInpainting-LTX-2.3/首次运行.cmd",
+                  "VideoInpainting-LTX-2.3/VideoRemoval_Installer.ps1",
+              ):
+                  data = archive.read(name)
+                  assert b"\r\n" in data, f"Missing CRLF: {name}"
+                  assert b"\n" not in data.replace(b"\r\n", b""), f"Mixed line endings: {name}"
               print(f"Verified {len(infos)} files; all non-ASCII names are UTF-8")
           PY
 
