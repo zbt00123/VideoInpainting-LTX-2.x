@@ -6,6 +6,7 @@ on:
     paths:
       - "视频局部重绘/**"
       - ".github/workflows/release.yml"
+      - ".github/release-notes.md"
       - ".gitattributes"
   workflow_dispatch:
 
@@ -19,6 +20,7 @@ concurrency:
 env:
   RELEASE_TAG: v1.0.0
   ASSET_NAME: VideoInpainting-LTX-2.3.zip
+  RELEASE_NOTES: .github/release-notes.md
 
 jobs:
   publish:
@@ -101,9 +103,10 @@ jobs:
           asset="release/${ASSET_NAME}"
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" "$asset" --clobber
+            gh release edit "$RELEASE_TAG" --notes-file "$RELEASE_NOTES"
           else
             gh release create "$RELEASE_TAG" "$asset" \
               --target "$GITHUB_SHA" \
               --title "视频局部重绘 LTX-2.3 · v1.0.0" \
-              --generate-notes
+              --notes-file "$RELEASE_NOTES"
           fi
