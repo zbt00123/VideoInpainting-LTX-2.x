@@ -1,6 +1,6 @@
 # 视频局部重绘 · LTX-2.3
 
-基于 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 与 LTX-2.3 的本地视频局部重绘工作流：上传一段视频，框选水印、Logo、字幕或不需要的物体，由模型分段重绘并补全背景，最后通过原片/结果分屏对比检查效果。
+基于 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 与 [LTX-2.3](https://github.com/Lightricks/LTX-2) 的本地视频局部重绘工作流：上传一段视频，框选水印、Logo、字幕或不需要的物体，由模型分段重绘并补全背景，最后通过原片/结果分屏对比检查效果。
 
 **下载：** 前往 [Releases](https://github.com/zbt00123/VideoInpainting-LTX-2.3/releases/latest) 下载 `VideoInpainting-LTX-2.3.zip`。压缩包包含一键安装脚本、工作流、两个自定义节点包和离线使用说明。
 
@@ -137,7 +137,7 @@
 
 ### 模型下载失败、返回 403 或速度很慢
 
-先检查网络或代理，再点击“下载模型 → 自动下载”即可续传，已生成的 `.part` 文件不会浪费。局部重绘 IC-LoRA 为受限模型，需要先在 Hugging Face 同意许可并配置 `HF_TOKEN`，或使用镜像/手动下载。四个模型的磁盘占用约 79.4 GB，请确认空间充足。
+先检查网络或代理，再点击“下载模型 → 自动下载”即可续传，已生成的 `.part` 文件不会浪费。局部重绘 IC-LoRA 为受限模型，需要先在 Hugging Face 同意许可并配置 `HF_TOKEN`，或**使用镜像/手动下载**。四个模型的磁盘占用约 79.4 GB，请确认空间充足。
 
 ### 模型下拉框为空，或工作流里的模型显示缺失
 
